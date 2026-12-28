@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 anos da Sophia Menezes</title>
+<meta property="og:title" content="Sophia Menezes 15 anos">
+<meta property="og:description" content="Clique para abrir seu convite.">
+<meta property="og:image" content="https://gustavohelt.github.io/convite-sophia-menezes/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#14060c; display:flex; justify-content:center; }
+  .tela { display:none; position:relative; width:min(100vw, calc(100vh * 9 / 16)); }
+  .tela.ativa { display:block; }
+  .tela img, .tela video { width:100%; display:block; }
+  .area { position:absolute; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .botao { position:absolute; left:26%; width:48%; height:5%; display:flex; align-items:center; justify-content:center; text-decoration:none; color:#f5e6c8; background:rgba(42,10,20,.72); border:1px solid #d4af69; border-radius:999px; font-family:"Cormorant Garamond",Georgia,serif; font-size:19px; cursor:pointer; }
+  .voltar { position:absolute; top:2%; left:4%; color:#f5e6c8; background:rgba(42,10,20,.65);
+            border:1px solid #d4af69; border-radius:999px; padding:8px 16px;
+            font-family:"Cormorant Garamond",Georgia,serif; font-size:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="tela ativa" id="envelope">
+  <img src="envelope.jpg" alt="Envelope do convite">
+  <div class="area" style="inset:0" onclick="abrir()"></div>
+</div>
+<div class="tela" id="video">
+  <video id="intro" src="video.mp4" playsinline preload="auto" onended="mostrar('principal')"></video>
+  <button class="voltar" style="left:auto;right:4%" onclick="mostrar('principal')">Pular &raquo;</button>
+</div>
+<div class="tela" id="principal">
+  <img src="principal.jpg" alt="Convite 15 anos Sophia Menezes">
+  <a class="botao" style="top:69.5%" href="https://wa.me/5521970397724?text=Ol%C3%A1%20Camila!%20Confirmo%20minha%20presen%C3%A7a%20nos%2015%20anos%20da%20Sophia" target="_blank" rel="noopener" >Confirmar presença</a>
+  <a class="botao" style="top:75.8%" href="https://maps.app.goo.gl/f2bqhJeCFa2BBuN67" target="_blank" rel="noopener" >Localização</a>
+  <div class="botao" style="top:82.1%" onclick="mostrar('lista')" >Lista de presentes</div>
+  <div class="botao" style="top:88.4%" onclick="mostrar('traje')" >Traje</div>
+</div>
+<div class="tela" id="traje">
+  <img src="traje.jpg" alt="Traje">
+  <button class="voltar" onclick="mostrar('principal')">&#8592; Voltar</button>
+</div>
+<div class="tela" id="lista">
+  <img src="lista.jpg" alt="Lista de presentes">
+  <button class="voltar" onclick="mostrar('principal')">&#8592; Voltar</button>
+</div>
+<script>
+function abrir() { mostrar('video'); document.getElementById('intro').play(); }
+function mostrar(id) {
+  document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+  document.getElementById(id).classList.add('ativa');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
